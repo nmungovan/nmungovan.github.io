@@ -1,7 +1,7 @@
 import { type ReactElement } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { projects } from './Components/ResumeContents'
-import { formatDate } from './Components/ExperienceModal'
+import { formatDate } from './Components/formatDate'
 import { ModalDates, ModalDesc, ModalSubtitle, ModalTitle } from './Components/ModalComponents'
 import { Tag, TagList } from './Components/Tag'
 

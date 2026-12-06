@@ -1,8 +1,7 @@
-import { render, screen, waitFor, within } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { render, screen, within } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import App from './App'
-import { interests, projects, skillGroups, workExperiences } from './pages/Components/ResumeContents'
+import { educations, interests, projects, skillGroups, workExperiences } from './pages/Components/ResumeContents'
 
 function renderAt (path: string): void {
   render(
@@ -65,19 +64,25 @@ describe('App', () => {
     expect(screen.getByRole('link', { name: 'Resume (PDF)' })).toHaveAttribute('href', 'https://drive.google.com/file/d/1ATtG40s0Ws_Qlt6v2tOfI8fCIBRk3cN-/view?usp=drivesdk')
   })
 
-  it('opens and closes the detail drawer when a card is clicked', async () => {
-    const user = userEvent.setup()
+  it('shows every resume entry in full without needing a click', () => {
     renderAt('/resume')
-    // pick a work experience from the data so content edits don't break the test
-    const { name, position } = workExperiences[1]
+    // pick from the data so content edits don't break the test
+    const entry = workExperiences.find((w) => w.description != null && workExperiences.filter((x) => x.name === w.name).length === 1) ?? workExperiences[0]
+    const { name, position } = entry
+    expect(screen.getByRole('heading', { name })).toBeInTheDocument()
+    expect(screen.getAllByText(position).length).toBeGreaterThan(0)
+    expect(screen.getByText((entry.description ?? '').split('\n')[0].trim())).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'close' })).not.toBeInTheDocument()
+  })
 
-    await user.click(screen.getByRole('button', { name: new RegExp(name) }))
-
-    const close = await screen.findByRole('button', { name: 'close' })
-    expect(within(document.body).getByRole('heading', { name: position })).toBeInTheDocument()
-
-    await user.click(close)
-    await waitFor(() => { expect(screen.queryByRole('button', { name: 'close' })).not.toBeInTheDocument() })
+  it('shows relevant coursework as tags on the education entry', () => {
+    renderAt('/resume')
+    const withCoursework = educations.find((e) => e.coursework != null)
+    expect(withCoursework?.coursework).toBeDefined()
+    const list = screen.getByRole('list', { name: 'Relevant coursework' })
+    const tags = within(list).getAllByRole('listitem')
+    expect(tags).toHaveLength(withCoursework?.coursework?.length ?? -1)
+    expect(within(list).getByText(withCoursework?.coursework?.[0] ?? '')).toBeInTheDocument()
   })
 
   it('lists projects and renders a project detail page', () => {
