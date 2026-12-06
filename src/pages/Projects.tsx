@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 import CodeIcon from '@mui/icons-material/Code'
 import { projects } from './Components/ResumeContents'
 import { Title } from './Components/GridItems'
-import { formatDate } from './Components/ExperienceModal'
+import { formatDate } from './Components/formatDate'
 
 export function Projects (): ReactElement {
   return (

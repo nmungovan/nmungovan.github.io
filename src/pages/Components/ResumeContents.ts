@@ -6,21 +6,28 @@ export interface WorkExperience {
   position: string
   startDate: Date
   endDate?: Date
-  description: string
+  description?: string
 }
 
 const toast: WorkExperience = {
   name: 'Toast, Inc',
   location: 'New York, NY',
   position: 'Software Engineer II, Security Champion',
-  startDate: new Date('2025-01-06T12:00:00Z'),
+  startDate: new Date('2026-09-15T12:00:00Z'),
   description: `Full-stack product, platform, and AI agent tooling development for enterprise menu management in Java, Kotlin, and TypeScript.
   Drive legacy deprecation initiatives, moving users to new tools and keeping stakeholders aligned through meetings and documentation.
   Build reusable UI components and shared, efficient config search endpoints.
   Triage bugs, resolve incidents, and serve as DRI on cross-team projects, including multi-region infrastructure rollouts.
   Lead security initiatives within the scrum team and address vulnerabilities across services.
-  Mentor and onboard engineers, and build AI-assisted tools and documentation for teams.
-  Previously Software Engineer I (January 2025 - September 2026); Security Champion since July 2025.`
+  Mentor and onboard engineers, and build AI-assisted tools and documentation for teams.`
+}
+
+const toastSe1: WorkExperience = {
+  name: 'Toast, Inc',
+  location: 'Boston, MA',
+  position: 'Software Engineer I, Security Champion',
+  startDate: new Date('2025-01-06T12:00:00Z'),
+  endDate: new Date('2026-09-15T12:00:00Z')
 }
 
 const khouryTa: WorkExperience = {
@@ -56,7 +63,7 @@ const nuAqa: WorkExperience = {
   Conducted cursory research using Tableau to reinforce best practices for academic quality, assessment strategies, and curriculum design.`
 }
 
-export const workExperiences: WorkExperience[] = [toast, khouryTa, toastCoop, nuAqa]
+export const workExperiences: WorkExperience[] = [toast, toastSe1, khouryTa, toastCoop, nuAqa]
 
 // education
 export interface Education {
