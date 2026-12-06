@@ -155,8 +155,11 @@ const progressiveMeshing: Project = {
     }
   ],
   photos: [
-    { src: '/projects/progressive-meshing/full-detail.jpg', alt: 'Stanford bunny rendered at full detail with Phong-style lighting from a light cube above its head' },
-    { src: '/projects/progressive-meshing/simplified.jpg', alt: 'The same bunny after progressive simplification, with visible triangle facets across its body' }
+    { src: '/projects/progressive-meshing/simplification.gif', alt: 'Animation of the bunny being progressively simplified from a smooth full-detail mesh down to a faceted low-polygon mesh, then back again' },
+    { src: '/projects/progressive-meshing/full-detail.jpg', alt: 'Stanford bunny rendered at full detail with smooth Phong shading and a light cube above its head' },
+    { src: '/projects/progressive-meshing/simplified.jpg', alt: 'The same bunny after progressive simplification, with clearly visible triangle facets and a few small holes in the mesh' },
+    { src: '/projects/progressive-meshing/full-detail-wireframe.jpg', alt: 'Wireframe of the full-detail bunny showing a dense mesh of small triangles' },
+    { src: '/projects/progressive-meshing/simplified-wireframe.jpg', alt: 'Wireframe of the simplified bunny showing a much sparser mesh with larger triangles' }
   ]
 }
 
