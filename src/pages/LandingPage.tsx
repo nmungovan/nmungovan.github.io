@@ -4,6 +4,7 @@ import { type ReactElement } from 'react'
 import { Link } from 'react-router-dom'
 import { interests, projects, skillGroups, workExperiences } from './Components/ResumeContents'
 import { Tag } from './Components/Tag'
+import { PageContainer } from './Components/PageContainer'
 import { GITHUB_URL, LINKEDIN_URL } from './Components/links'
 
 const FEATURED_SLUGS = ['progressive-meshing', 'network-security', 'asl-translator']
@@ -31,7 +32,7 @@ export function LandingPage (): ReactElement {
     .filter((p): p is NonNullable<typeof p> => p != null)
 
   return (
-    <div className='w-[87.5%] md:w-3/4 mx-auto pt-12 pb-2 sm:text-center md:text-left'>
+    <PageContainer className='pt-12 pb-2 sm:text-center md:text-left'>
       <h1 className='font-bold text-3xl pb-1'>Nolan Mungovan</h1>
       <h2 className='text-lg pb-2'>
         I&apos;m a software engineer.<br />
@@ -71,7 +72,7 @@ export function LandingPage (): ReactElement {
         <div className='grid grid-cols-1 md:grid-cols-3 gap-6 text-left'>
           {interests.map((i) => (
             <div key={i.title}>
-              <h3 className='font-semibold'>{i.title}</h3>
+              <h3 className='font-semibold text-lg'>{i.title}</h3>
               <p className='text-stone-600 pt-1'>{i.description}</p>
             </div>
           ))}
@@ -111,6 +112,6 @@ export function LandingPage (): ReactElement {
           </Button>
         </div>
       </section>
-    </div>
+    </PageContainer>
   )
 }

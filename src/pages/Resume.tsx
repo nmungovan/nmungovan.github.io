@@ -1,5 +1,6 @@
 import { type ReactElement } from 'react'
-import { Title } from './Components/GridItems'
+import { SectionTitle, Title } from './Components/GridItems'
+import { PageContainer } from './Components/PageContainer'
 import { ExperienceEntry } from './Components/ExperienceEntry'
 import { educations, workExperiences, organizations } from './Components/ResumeContents'
 
@@ -9,22 +10,23 @@ import { educations, workExperiences, organizations } from './Components/ResumeC
  */
 export function Resume (): ReactElement {
   return (
-    <div className='grid grid-cols-1 w-full px-4 max-w-3xl mx-auto'>
+    <PageContainer narrow className='py-6'>
       <div className='flex items-baseline justify-between'>
-        <Title>Work Experience</Title>
+        <Title>Resume</Title>
         <a className='underline' href='https://drive.google.com/file/d/1ATtG40s0Ws_Qlt6v2tOfI8fCIBRk3cN-/view?usp=drivesdk' target='_blank' rel='noopener noreferrer'>Resume (PDF)</a>
       </div>
+      <SectionTitle>Work Experience</SectionTitle>
       <div className='my-6 ml-2 border-l-2 border-stone-200'>
         {workExperiences.map((exp) => <ExperienceEntry key={`${exp.name}-${exp.startDate.toISOString()}`} exp={exp} />)}
       </div>
-      <Title>Education</Title>
+      <SectionTitle>Education</SectionTitle>
       <div className='my-6 ml-2 border-l-2 border-stone-200'>
         {educations.map((exp) => <ExperienceEntry key={exp.name} exp={exp} />)}
       </div>
-      <Title>Organizations</Title>
+      <SectionTitle>Organizations</SectionTitle>
       <div className='my-6 mb-8 ml-2 border-l-2 border-stone-200'>
         {organizations.map((exp) => <ExperienceEntry key={`${exp.name}-${exp.startDate.toISOString()}`} exp={exp} />)}
       </div>
-    </div>
+    </PageContainer>
   )
 }
