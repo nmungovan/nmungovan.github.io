@@ -11,7 +11,7 @@ import { educations, workExperiences, organizations } from './Components/ResumeC
 export function Resume (): ReactElement {
   return (
     <PageContainer narrow className='py-6'>
-      <div className='flex items-baseline justify-between'>
+      <div className='flex items-baseline justify-between mb-6'>
         <Title>Resume</Title>
         <a className='underline' href='https://drive.google.com/file/d/1ATtG40s0Ws_Qlt6v2tOfI8fCIBRk3cN-/view?usp=drivesdk' target='_blank' rel='noopener noreferrer'>Resume (PDF)</a>
       </div>
