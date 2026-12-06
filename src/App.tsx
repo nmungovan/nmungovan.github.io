@@ -3,6 +3,7 @@ import { Route, Routes } from 'react-router-dom'
 import { Resume } from './pages/Resume'
 import { Projects } from './pages/Projects'
 import { ProjectDetail } from './pages/ProjectDetail'
+import { NotFound } from './pages/NotFound'
 import { LandingPage } from './pages/LandingPage'
 import { NavBar } from './pages/Components/NavBar'
 import { Footer } from './pages/Components/Footer'
@@ -18,6 +19,7 @@ function App (): ReactElement {
             <Route path='/resume' element={<Resume />} />
             <Route path='/projects' element={<Projects />} />
             <Route path='/projects/:slug' element={<ProjectDetail />} />
+            <Route path='*' element={<NotFound />} />
         </Routes>
         </main>
         <Footer />

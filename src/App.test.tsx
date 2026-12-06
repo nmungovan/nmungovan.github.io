@@ -100,4 +100,18 @@ describe('App', () => {
     renderAt('/projects/nope')
     expect(screen.getByRole('heading', { name: 'Project not found' })).toBeInTheDocument()
   })
+
+  it('shows a not-found page for unknown routes', () => {
+    renderAt('/nope')
+    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Back to home' })).toBeInTheDocument()
+  })
+
+  it('shows a contact section on the landing page', () => {
+    renderAt('/')
+    expect(screen.getByRole('heading', { name: 'Contact' })).toBeInTheDocument()
+    const section = screen.getByRole('heading', { name: 'Contact' }).closest('section') as HTMLElement
+    expect(within(section).getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/nolan-mungovan/')
+    expect(within(section).getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/nmungovan')
+  })
 })
