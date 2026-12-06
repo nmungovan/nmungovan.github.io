@@ -3,6 +3,7 @@ import { useContext, type ReactElement } from 'react'
 import { ModalContext } from './ModalContext'
 import { type Experience } from './ResumeContents'
 import { ModalDates, ModalSubtitle, ModalTitle, ModalDesc } from './ModalComponents'
+import { Tag, TagList } from './Tag'
 import CloseIcon from '@mui/icons-material/Close'
 
 export function formatDate (start: Date, end?: Date): string {
@@ -26,6 +27,14 @@ export function ExperienceModal ({ experience }: { experience: Experience }): Re
             <ModalSubtitle>{experience.position}</ModalSubtitle>
             {'startDate' in experience && <ModalDates>{formatDate(experience.startDate, experience.endDate)}</ModalDates>}
             <ModalDesc>{experience.description}</ModalDesc>
+            {'coursework' in experience && experience.coursework != null && (
+              <>
+                <ModalDates>Relevant coursework</ModalDates>
+                <TagList label='Relevant coursework' className='px-5 pt-3 pb-5 text-left'>
+                  {experience.coursework.map((c) => <Tag key={c} variant='light'>{c}</Tag>)}
+                </TagList>
+              </>
+            )}
         </div>
     </Drawer>
   )

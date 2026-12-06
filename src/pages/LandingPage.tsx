@@ -3,6 +3,7 @@ import ArrowForward from '@mui/icons-material/ArrowForward'
 import { type ReactElement } from 'react'
 import { Link } from 'react-router-dom'
 import { interests, projects, skillGroups, workExperiences } from './Components/ResumeContents'
+import { Tag } from './Components/Tag'
 
 const FEATURED_SLUGS = ['progressive-meshing', 'network-security', 'asl-translator']
 
@@ -90,7 +91,7 @@ export function LandingPage (): ReactElement {
                 className={`flex shrink-0 gap-2 pr-2 motion-reduce:flex-wrap ${duplicate ? 'motion-reduce:hidden' : ''}`}
               >
                 {allSkills.map((skill) => (
-                  <li key={skill} className='bg-stone-200 text-stone-800 text-sm px-3 py-1 rounded whitespace-nowrap'>{skill}</li>
+                  <Tag key={skill} variant='light'>{skill}</Tag>
                 ))}
               </ul>
             ))}

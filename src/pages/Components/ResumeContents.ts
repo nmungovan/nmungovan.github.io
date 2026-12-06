@@ -62,7 +62,7 @@ export const workExperiences: WorkExperience[] = [toast, khouryTa, toastCoop, nu
 export interface Education {
   name: string
   location: string
-  coursework: string
+  coursework?: string[]
   description: string
   degree?: string
   relatedProjects?: string
@@ -72,7 +72,22 @@ export interface Education {
 const neu: Education = {
   name: 'Northeastern University',
   location: 'Boston, MA',
-  coursework: 'TODO',
+  coursework: [
+    'Algorithms and Data (CS 3000)',
+    'Computer Graphics (CS 4300)',
+    'Computer Systems (CS 3650)',
+    'Data Management for Business (MISM 3403)',
+    'Data Visualization for Business (MISM 3501)',
+    'Fundamentals of Digital Design and Computer Organization (EECE 2322)',
+    'Fundamentals of Software Engineering (CS 4530)',
+    'Introduction to Databases (CS 3200)',
+    'Mathematics of Data Models (CS 2810)',
+    'Networks and Distributed Systems (CS 3700)',
+    'Object-Oriented Design (CS 3500)',
+    'Programming in C++ (CS 3520)',
+    'Systems Security (CY 3740)',
+    'Theory of Computation (CS 3800)'
+  ],
   degree: 'BSCS',
   description: 'Graduated magna cum laude with a Bachelor of Science in Computer Science, a concentration in Systems, and a minor in Management Information Systems.'
 }
@@ -80,7 +95,6 @@ const neu: Education = {
 const doherty: Education = {
   name: 'Doherty Memorial High School',
   location: 'Worcester, MA',
-  coursework: 'TODO',
   degree: 'Engineering & Technology Academy Certificate',
   description: 'Graduated as valedictorian from the Engineering and Technology Academy at Doherty Memorial High School, a rigorous program with a focus on science, math, and engineering. Completed college-level engineering courses through PLTW to further knowledge of engineering design and related fields.'
 }
@@ -88,14 +102,12 @@ const doherty: Education = {
 const mites: Education = {
   name: 'MITES Semester',
   location: 'Remote',
-  coursework: 'TODO',
   description: 'Extended Python and electrical engineering knowledge to my final project, an American Sign Language to English translator made from accelerometers. Interviewed Dr. Erica Knowles, assistant professor at Berklee College of Music, wrote, and self-published my article titled "Music and the Numerous Health and Social Benefits."'
 }
 
 const qcc: Education = {
   name: 'Quinsigamond Community College',
   location: 'Worcester, MA',
-  coursework: 'TODO',
   description: 'Completed four college-level courses through the Early College Worcester dual-enrollment program.'
 }
 
