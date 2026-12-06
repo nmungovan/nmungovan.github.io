@@ -217,6 +217,7 @@ const jezzball: Project = {
     }
   ],
   photos: [
+    { src: '/projects/multiplayer-jezzball/gameplay.gif', alt: 'Animation of JezzBall gameplay: horizontal and vertical walls grow across the board from each click while red balls bounce around, and a cleared region fills in gray as the percent-cleared counter rises' },
     { src: '/projects/multiplayer-jezzball/gameplay.jpg', alt: 'JezzBall mid-game with two walls built, 29% of the board cleared, and red balls bouncing in the remaining area' },
     { src: '/projects/multiplayer-jezzball/start.jpg', alt: 'JezzBall at the start of a round with an empty board, five red balls, and the wall-direction cursor' }
   ]
