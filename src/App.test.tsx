@@ -27,6 +27,12 @@ describe('App', () => {
     expect(screen.getByRole('link', { name: /Progressive Meshing/ })).toHaveAttribute('href', '/projects/progressive-meshing')
   })
 
+  it('shows a photo on each featured project card', () => {
+    renderAt('/')
+    const card = screen.getByRole('link', { name: /Progressive Meshing/ })
+    expect(card.querySelector('img')).toHaveAttribute('src', '/projects/progressive-meshing/simplification.gif')
+  })
+
   it('shows interests and skills on the landing page', () => {
     renderAt('/')
     for (const { title } of interests) {
