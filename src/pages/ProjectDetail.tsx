@@ -29,6 +29,15 @@ export function ProjectDetail (): ReactElement {
         </ul>
       )}
       <ModalDesc>{project.description}</ModalDesc>
+      {project.photos != null && (
+        <ul className='grid grid-cols-1 sm:grid-cols-2 gap-4 px-5 pt-4' aria-label='Photos'>
+          {project.photos.map((p) => (
+            <li key={p.src}>
+              <a href={p.src} target='_blank' rel='noreferrer'><img src={p.src} alt={p.alt} loading='lazy' className='w-full h-auto' /></a>
+            </li>
+          ))}
+        </ul>
+      )}
       {project.links != null && (
         <ul className='px-5 pt-3'>
           {project.links.map((l) => <li key={l.url}><a className='underline' href={l.url}>{l.label}</a></li>)}
