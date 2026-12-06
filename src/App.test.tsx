@@ -40,6 +40,7 @@ describe('App', () => {
   it('keeps the nav bar pinned to the top of the page', () => {
     renderAt('/projects')
     const header = screen.getByRole('banner')
+    expect(within(header).getByRole('link', { name: 'Home' })).toHaveAttribute('href', '/#/')
     expect(within(header).getByRole('link', { name: 'Resume' })).toHaveAttribute('href', '/#/resume')
     expect(header).toHaveClass('sticky', 'top-0')
   })
@@ -50,6 +51,7 @@ describe('App', () => {
     expect(within(footer).getByRole('link', { name: 'LinkedIn' })).toHaveAttribute('href', 'https://www.linkedin.com/in/nolan-mungovan/')
     expect(within(footer).getByRole('link', { name: 'GitHub' })).toHaveAttribute('href', 'https://github.com/nmungovan')
     expect(within(footer).getByRole('link', { name: 'Resume' })).toHaveAttribute('href', '/#/resume')
+    expect(within(footer).getByRole('link', { name: 'Projects' })).toHaveAttribute('href', '/#/projects')
   })
 
   it('renders the resume sections at /resume', () => {

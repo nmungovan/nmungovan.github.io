@@ -14,6 +14,7 @@ export const Footer = (): ReactElement => {
             <a href={GITHUB_URL} target="_blank" rel="noopener noreferrer">GitHub</a>
           </li>
           <li className='px-5'><a href="/#/resume">Resume</a></li>
+          <li className='px-5'><a href="/#/projects">Projects</a></li>
         </ul>
       </footer>
     </>

@@ -14,7 +14,6 @@ function App (): ReactElement {
         <NavBar />
         <main className='flex-1'>
         <Routes>
-            {/* TODO Find a way to fix this routing issue */}
             <Route path='/' element={<LandingPage />} />
             <Route path='/resume' element={<Resume />} />
             <Route path='/projects' element={<Projects />} />
