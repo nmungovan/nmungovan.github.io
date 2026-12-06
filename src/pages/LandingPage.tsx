@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom'
 import { interests, projects, skillGroups, workExperiences } from './Components/ResumeContents'
 import { Tag } from './Components/Tag'
 import { PageContainer } from './Components/PageContainer'
+import { ProjectThumb } from './Components/ProjectThumb'
 
 const FEATURED_SLUGS = ['progressive-meshing', 'network-security', 'asl-translator']
 
@@ -47,6 +48,7 @@ export function LandingPage (): ReactElement {
           <div className='grid grid-cols-1 md:grid-cols-3 gap-4 text-left'>
             {featured.map((p) => (
               <Link key={p.slug} to={`/projects/${p.slug}`} className='flex flex-col bg-stone-800 text-slate-50 p-5 transition ease-in-out md:hover:scale-105 duration-300 active:bg-stone-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-stone-800'>
+                <ProjectThumb project={p} />
                 <span className='font-semibold'>{p.name}</span>
                 <span className='text-sm pt-1'>{p.associatedWith}</span>
                 {p.tech != null && <span className='text-sm pt-3 text-slate-300'>{p.tech.join(' · ')}</span>}
