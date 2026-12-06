@@ -4,6 +4,7 @@ import { type ReactElement } from 'react'
 import { Link } from 'react-router-dom'
 import { interests, projects, skillGroups, workExperiences } from './Components/ResumeContents'
 import { Tag } from './Components/Tag'
+import { GITHUB_URL, LINKEDIN_URL } from './Components/links'
 
 const FEATURED_SLUGS = ['progressive-meshing', 'network-security', 'asl-translator']
 
@@ -96,6 +97,18 @@ export function LandingPage (): ReactElement {
               </ul>
             ))}
           </div>
+        </div>
+      </section>
+
+      <section className='pt-12' aria-labelledby='contact'>
+        <h2 id='contact' className='font-semibold text-xl pb-3'>Contact</h2>
+        <div className='flex flex-wrap gap-3 justify-start sm:justify-center md:justify-start'>
+          <Button size='small' variant='outlined' href={LINKEDIN_URL} target='_blank' rel='noopener noreferrer' endIcon={<ArrowForward />} sx={buttonSx}>
+            LinkedIn
+          </Button>
+          <Button size='small' variant='outlined' href={GITHUB_URL} target='_blank' rel='noopener noreferrer' endIcon={<ArrowForward />} sx={buttonSx}>
+            GitHub
+          </Button>
         </div>
       </section>
     </div>
