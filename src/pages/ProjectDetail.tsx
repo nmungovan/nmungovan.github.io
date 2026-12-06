@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { projects } from './Components/ResumeContents'
 import { formatDate } from './Components/ExperienceModal'
 import { ModalDates, ModalDesc, ModalSubtitle, ModalTitle } from './Components/ModalComponents'
+import { Tag, TagList } from './Components/Tag'
 
 export function ProjectDetail (): ReactElement {
   const { slug } = useParams()
@@ -24,9 +25,9 @@ export function ProjectDetail (): ReactElement {
       <ModalSubtitle>{project.associatedWith}</ModalSubtitle>
       <ModalDates>{formatDate(project.startDate, project.endDate)}</ModalDates>
       {project.tech != null && (
-        <ul className='flex flex-wrap gap-2 px-5 pt-3' aria-label='Technologies'>
-          {project.tech.map((t) => <li key={t} className='bg-stone-800 text-slate-50 text-sm px-3 py-1'>{t}</li>)}
-        </ul>
+        <TagList label='Technologies' className='px-5 pt-3'>
+          {project.tech.map((t) => <Tag key={t}>{t}</Tag>)}
+        </TagList>
       )}
       <ModalDesc>{project.description}</ModalDesc>
       {project.photos != null && (
