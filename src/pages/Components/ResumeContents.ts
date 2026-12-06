@@ -107,6 +107,12 @@ export interface ProjectLink {
   url: string
 }
 
+export interface ProjectPhoto {
+  // path under public/, e.g. '/projects/dinner-party/demo.jpg'
+  src: string
+  alt: string
+}
+
 export interface Project {
   slug: string
   name: string
@@ -117,6 +123,8 @@ export interface Project {
   position?: string
   tech?: string[]
   links?: ProjectLink[]
+  // the first photo is also the cover on the projects page
+  photos?: ProjectPhoto[]
 }
 
 const progressiveMeshing: Project = {
@@ -133,6 +141,10 @@ const progressiveMeshing: Project = {
       label: 'Demo Video',
       url: 'https://www.youtube.com/watch?v=xHWYfFjGD84'
     }
+  ],
+  photos: [
+    { src: '/projects/progressive-meshing/full-detail.jpg', alt: 'Stanford bunny rendered at full detail with Phong-style lighting from a light cube above its head' },
+    { src: '/projects/progressive-meshing/simplified.jpg', alt: 'The same bunny after progressive simplification, with visible triangle facets across its body' }
   ]
 }
 
@@ -162,24 +174,9 @@ const networkSec: Project = {
       label: 'Final Presentation',
       url: 'https://drive.google.com/file/d/1TYBhzM1E_j5ZnDJr5e32gzPcJ-Fcl_iT/view?usp=drivesdk'
     }
-  ]
-}
-
-const marbleSol: Project = {
-  slug: 'marble-solitaire',
-  tech: ['Java'],
-  name: 'Marble Solitaire',
-  startDate: new Date('2022-05-01T12:00:00Z'),
-  endDate: new Date('2022-05-31T12:00:00Z'),
-  associatedWith: 'Northeastern University',
-  description: `Created a fully customizable marble solitaire game in Java following object-oriented design principles.
-  Contains options for board sizes, hole placement, type (English, Triangle, European), and view type (console/GUI).
-  Built as JAR file, the project can be executed within a Java environment.`,
-  links: [
-    {
-      label: 'GitHub',
-      url: 'https://github.com/nmungovan/marble-solitaire-cs3500'
-    }
+  ],
+  photos: [
+    { src: '/projects/network-security/mavlink-odometry.png', alt: 'Wireshark packet details for a captured drone UDP packet, decoded by the MAVLink dissector into an ODOMETRY payload with position, orientation and velocity fields' }
   ]
 }
 
@@ -196,6 +193,10 @@ const jezzball: Project = {
       label: 'GitHub',
       url: 'https://github.com/nmungovan/multiplayer-jezzball-cs2500a'
     }
+  ],
+  photos: [
+    { src: '/projects/multiplayer-jezzball/gameplay.jpg', alt: 'JezzBall mid-game with two walls built, 29% of the board cleared, and red balls bouncing in the remaining area' },
+    { src: '/projects/multiplayer-jezzball/start.jpg', alt: 'JezzBall at the start of a round with an empty board, five red balls, and the wall-direction cursor' }
   ]
 }
 
@@ -212,33 +213,13 @@ const aslTranslator: Project = {
       label: 'MOSTEC Presentation',
       url: 'https://drive.google.com/file/d/11w-XFdqPV32JNFDv-pei3UZg72PH3D7X/view?usp=drivesdk'
     }
+  ],
+  photos: [
+    { src: '/projects/asl-translator/glove-on-arm.jpg', alt: 'Prototype glove worn on the forearm with the Adafruit Metro board taped to the wrist and accelerometers wired to each finger' }
   ]
 }
 
-const measuringSpoon: Project = {
-  slug: 'measuring-spoon-organizer',
-  tech: ['3D prototyping'],
-  name: 'Measuring Spoon Organizer',
-  startDate: new Date('2020-10-01T12:00:00Z'),
-  endDate: new Date('2021-01-31T12:00:00Z'),
-  associatedWith: 'Doherty Memorial High School',
-  description: `The final project for the PLTW course, Engineering Design and Development.
-  Created the concept for a magnetic holder for measuring spoons, created a 3D/physical prototype, and designed a business model to mass-produce and sell our product.`
-}
-
-const kelleySquare: Project = {
-  slug: 'kelley-square',
-  tech: ['C', 'VEX Robotics'],
-  name: 'Redesigning Kelley Square',
-  startDate: new Date('2019-05-01T12:00:00Z'),
-  endDate: new Date('2019-06-30T12:00:00Z'),
-  associatedWith: 'Doherty Memorial High School',
-  description: `The final project for the PLTW course, Principles of Engineering.
-  Conceptually redesigned the infamous Kelley Square in Worcester, MA into a simple four-way intersection using traffic lights.
-  Designed a functioning traffic light prototype using VEX Robotics equipment and C programming language.`
-}
-
-export const projects: Project[] = [progressiveMeshing, dinnerParty, networkSec, marbleSol, jezzball, measuringSpoon, aslTranslator, kelleySquare]
+export const projects: Project[] = [progressiveMeshing, dinnerParty, networkSec, jezzball, aslTranslator]
 
 // skills
 export interface SkillGroup {
