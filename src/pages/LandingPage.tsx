@@ -21,7 +21,7 @@ export function LandingPage (): ReactElement {
     .filter((p): p is NonNullable<typeof p> => p != null)
 
   return (
-    <PageContainer className='pt-12 pb-2 sm:text-center md:text-left'>
+    <PageContainer className='pt-12 pb-2'>
       <h1 className='font-bold text-3xl pb-1'>Nolan Mungovan</h1>
       <h2 className='text-lg pb-2'>
         I&apos;m a software engineer.<br />
@@ -32,7 +32,7 @@ export function LandingPage (): ReactElement {
           Currently {current.position} at {current.name}.
         </p>
       )}
-      <div className='flex flex-wrap gap-x-6 gap-y-2 justify-start sm:justify-center md:justify-start'>
+      <div className='flex flex-wrap gap-x-6 gap-y-2'>
         <a href='/#/resume' className='inline-flex items-center gap-1 underline underline-offset-4'>
           View resume <ArrowForward fontSize='small' />
         </a>
