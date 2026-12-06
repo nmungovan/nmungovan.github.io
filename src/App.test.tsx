@@ -45,6 +45,22 @@ describe('App', () => {
     expect(header).toHaveClass('sticky', 'top-0')
   })
 
+  it('marks the current page in the nav bar', () => {
+    renderAt('/projects/nope')
+    const header = screen.getByRole('banner')
+    expect(within(header).getByRole('link', { name: 'Projects' })).toHaveAttribute('aria-current', 'page')
+    expect(within(header).getByRole('link', { name: 'Home' })).not.toHaveAttribute('aria-current')
+    expect(within(header).getByRole('link', { name: 'Resume' })).not.toHaveAttribute('aria-current')
+  })
+
+  it('opens external project links in a new tab', () => {
+    const withLinks = projects.find((p) => p.links != null && p.links.length > 0)
+    renderAt(`/projects/${withLinks?.slug ?? ''}`)
+    const link = screen.getByRole('link', { name: withLinks?.links?.[0].label ?? '' })
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  })
+
   it('renders footer links on every page', () => {
     renderAt('/projects')
     const footer = screen.getByRole('contentinfo')

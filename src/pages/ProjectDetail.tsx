@@ -4,6 +4,8 @@ import { projects } from './Components/ResumeContents'
 import { formatDate } from './Components/formatDate'
 import { ModalDates, ModalDesc, ModalSubtitle, ModalTitle } from './Components/ModalComponents'
 import { Tag, TagList } from './Components/Tag'
+import { Title } from './Components/GridItems'
+import { PageContainer } from './Components/PageContainer'
 
 export function ProjectDetail (): ReactElement {
   const { slug } = useParams()
@@ -11,39 +13,39 @@ export function ProjectDetail (): ReactElement {
 
   if (project === undefined) {
     return (
-      <div className='w-full px-4 md:w-3/4 mx-auto py-6'>
-        <h1 className='font-bold text-xl'>Project not found</h1>
+      <PageContainer className='pt-12'>
+        <Title>Project not found</Title>
         <Link to='/projects' className='underline'>Back to projects</Link>
-      </div>
+      </PageContainer>
     )
   }
 
   return (
-    <div className='w-full px-4 md:w-3/4 max-w-3xl mx-auto py-6'>
-      <Link to='/projects' className='underline px-5'>&larr; All projects</Link>
+    <PageContainer narrow className='py-6'>
+      <Link to='/projects' className='underline'>&larr; All projects</Link>
       <ModalTitle>{project.name}</ModalTitle>
       <ModalSubtitle>{project.associatedWith}</ModalSubtitle>
       <ModalDates>{formatDate(project.startDate, project.endDate)}</ModalDates>
       {project.tech != null && (
-        <TagList label='Technologies' className='px-5 pt-3'>
+        <TagList label='Technologies' className='pt-3'>
           {project.tech.map((t) => <Tag key={t}>{t}</Tag>)}
         </TagList>
       )}
       <ModalDesc>{project.description}</ModalDesc>
       {project.photos != null && (
-        <ul className='grid grid-cols-1 sm:grid-cols-2 gap-4 px-5 pt-4' aria-label='Photos'>
+        <ul className='grid grid-cols-1 sm:grid-cols-2 gap-4 pt-4' aria-label='Photos'>
           {project.photos.map((p) => (
             <li key={p.src}>
-              <a href={p.src} target='_blank' rel='noreferrer'><img src={p.src} alt={p.alt} loading='lazy' className='w-full h-auto' /></a>
+              <a href={p.src} target='_blank' rel='noopener noreferrer'><img src={p.src} alt={p.alt} loading='lazy' className='w-full h-auto' /></a>
             </li>
           ))}
         </ul>
       )}
       {project.links != null && (
-        <ul className='px-5 pt-3'>
-          {project.links.map((l) => <li key={l.url}><a className='underline' href={l.url}>{l.label}</a></li>)}
+        <ul className='pt-3'>
+          {project.links.map((l) => <li key={l.url}><a className='underline' href={l.url} target='_blank' rel='noopener noreferrer'>{l.label}</a></li>)}
         </ul>
       )}
-    </div>
+    </PageContainer>
   )
 }

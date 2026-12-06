@@ -1,7 +1,7 @@
 import { type PropsWithChildren, type ReactElement } from 'react'
 
 const variants = {
-  dark: 'bg-stone-800 text-slate-50 text-sm px-3 py-1',
+  dark: 'bg-stone-800 text-slate-50 text-sm px-3 py-1 rounded',
   light: 'bg-stone-200 text-stone-800 text-sm px-3 py-1 rounded'
 }
 

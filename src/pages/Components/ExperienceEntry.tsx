@@ -33,7 +33,7 @@ export function ExperienceEntry ({ exp }: { exp: Experience }): ReactElement {
     <article className='relative pl-8 pb-10 text-left'>
       <span aria-hidden='true' className={`absolute -left-[7px] top-2 h-3 w-3 rounded-full ring-4 ring-white ${current ? 'bg-stone-800' : 'bg-stone-400'}`} />
       <div className='flex flex-wrap items-baseline justify-between gap-x-4'>
-        <h2 className='font-bold text-xl'>{exp.name}</h2>
+        <h3 className='font-semibold text-lg'>{exp.name}</h3>
         {hasDates && <span className='text-sm font-medium text-stone-500 whitespace-nowrap'>{formatDate(exp.startDate, exp.endDate)}</span>}
       </div>
       {exp.position != null && <p className='mt-2 inline-block bg-stone-800 text-slate-50 text-sm px-3 py-1'>{exp.position}</p>}

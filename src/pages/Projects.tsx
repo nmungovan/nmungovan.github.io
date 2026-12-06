@@ -3,11 +3,12 @@ import { Link } from 'react-router-dom'
 import CodeIcon from '@mui/icons-material/Code'
 import { projects } from './Components/ResumeContents'
 import { Title } from './Components/GridItems'
+import { PageContainer } from './Components/PageContainer'
 import { formatDate } from './Components/formatDate'
 
 export function Projects (): ReactElement {
   return (
-    <div className='grid grid-cols-1 w-full px-4 md:w-3/4 mx-auto'>
+    <PageContainer className='py-6'>
       <Title>Projects</Title>
       <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 my-4'>
         {projects.map((p) => (
@@ -21,6 +22,6 @@ export function Projects (): ReactElement {
           </Link>
         ))}
       </div>
-    </div>
+    </PageContainer>
   )
 }
