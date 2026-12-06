@@ -1,24 +1,13 @@
-import Button from '@mui/material/Button'
 import ArrowForward from '@mui/icons-material/ArrowForward'
 import { type ReactElement } from 'react'
 import { Link } from 'react-router-dom'
 import { interests, projects, skillGroups, workExperiences } from './Components/ResumeContents'
 import { Tag } from './Components/Tag'
 import { PageContainer } from './Components/PageContainer'
-import { GITHUB_URL, LINKEDIN_URL } from './Components/links'
 
 const FEATURED_SLUGS = ['progressive-meshing', 'network-security', 'asl-translator']
 
 const allSkills = skillGroups.flatMap((g) => g.skills)
-
-const buttonSx = {
-  color: '#292524',
-  borderColor: '#292524',
-  '&:hover': {
-    borderColor: '#292524',
-    backgroundColor: '#f5f5f4'
-  }
-}
 
 /**
  * The 'landing' page for my website. Equivalent to nmungovan.github.io
@@ -43,13 +32,13 @@ export function LandingPage (): ReactElement {
           Currently {current.position} at {current.name}.
         </p>
       )}
-      <div className='flex flex-wrap gap-3 justify-start sm:justify-center md:justify-start'>
-        <Button size='small' variant='outlined' href='/#/resume' endIcon={<ArrowForward />} sx={buttonSx}>
-          View resume
-        </Button>
-        <Button size='small' variant='outlined' href='/#/projects' endIcon={<ArrowForward />} sx={buttonSx}>
-          View projects
-        </Button>
+      <div className='flex flex-wrap gap-x-6 gap-y-2 justify-start sm:justify-center md:justify-start'>
+        <a href='/#/resume' className='inline-flex items-center gap-1 underline underline-offset-4'>
+          View resume <ArrowForward fontSize='small' />
+        </a>
+        <a href='/#/projects' className='inline-flex items-center gap-1 underline underline-offset-4'>
+          View projects <ArrowForward fontSize='small' />
+        </a>
       </div>
 
       {featured.length > 0 && (
@@ -98,18 +87,6 @@ export function LandingPage (): ReactElement {
               </ul>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className='pt-12' aria-labelledby='contact'>
-        <h2 id='contact' className='font-semibold text-xl pb-3'>Contact</h2>
-        <div className='flex flex-wrap gap-3 justify-start sm:justify-center md:justify-start'>
-          <Button size='small' variant='outlined' href={LINKEDIN_URL} target='_blank' rel='noopener noreferrer' endIcon={<ArrowForward />} sx={buttonSx}>
-            LinkedIn
-          </Button>
-          <Button size='small' variant='outlined' href={GITHUB_URL} target='_blank' rel='noopener noreferrer' endIcon={<ArrowForward />} sx={buttonSx}>
-            GitHub
-          </Button>
         </div>
       </section>
     </PageContainer>
