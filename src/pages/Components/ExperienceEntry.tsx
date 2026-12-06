@@ -20,6 +20,11 @@ function Description ({ text }: { text: string }): ReactElement {
   )
 }
 
+// "Systems (CS 4530)" -> a non-breaking space inside the code so it never wraps as "(CS" / "4530)"
+function keepCodeTogether (course: string): string {
+  return course.replace(/\((\w+) (\d+)\)$/, '($1\u00a0$2)')
+}
+
 export function ExperienceEntry ({ exp }: { exp: Experience }): ReactElement {
   const hasDates = 'startDate' in exp
   const current = hasDates && exp.endDate == null
@@ -36,7 +41,7 @@ export function ExperienceEntry ({ exp }: { exp: Experience }): ReactElement {
       {exp.description != null && <Description text={exp.description} />}
       {'coursework' in exp && exp.coursework != null && (
         <TagList label='Relevant coursework' className='pt-4'>
-          {exp.coursework.map((c) => <Tag key={c} variant='light'>{c}</Tag>)}
+          {exp.coursework.map((c) => <Tag key={c} variant='light'>{keepCodeTogether(c)}</Tag>)}
         </TagList>
       )}
     </article>

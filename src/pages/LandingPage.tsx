@@ -91,7 +91,7 @@ export function LandingPage (): ReactElement {
                 className={`flex shrink-0 gap-2 pr-2 motion-reduce:flex-wrap ${duplicate ? 'motion-reduce:hidden' : ''}`}
               >
                 {allSkills.map((skill) => (
-                  <Tag key={skill} variant='light'>{skill}</Tag>
+                  <Tag key={skill} variant='light' className='whitespace-nowrap'>{skill}</Tag>
                 ))}
               </ul>
             ))}
